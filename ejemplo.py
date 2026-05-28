@@ -1,0 +1,25 @@
+# tarjeta de registro huespedes residencial el expreso
+from datetime import datetime
+nombre = input("Ingrese el nombre del huésped: ")
+apellido = input("Ingrese el apellido del huésped: ")
+fecha_nacimiento = input("Ingrese la fecha de nacimiento (DD/MM/AAAA): ")
+profesion = input("Ingrese la profesión del huésped: ")
+nacionalidad = input("Ingrese la nacionalidad del huésped: ")
+CI = input("Ingrese el número de carnet de identidad del huésped: ")
+estado_civil = input("Ingrese el estado civil del huésped: ")
+procedencia = input("Ingrese la procedencia del huésped: ")
+
+dia, mes, ano = map(int, fecha_nacimiento.split("/"))
+fecha_nac = datetime(ano, mes, dia)
+hoy = datetime.today()
+edad = hoy.year - fecha_nac.year - ((hoy.month, hoy.day) < (fecha_nac.month, fecha_nac.day))
+
+print("\nRegistro del huésped:")
+print("Nombre:", nombre)
+print("Apellido:", apellido)
+print("Edad:", edad)
+print("Profesión:", profesion)
+print("Nacionalidad:", nacionalidad)
+print("Número de carnet de identidad:", CI)
+print("Estado civil:", estado_civil)
+print("Procedencia:", procedencia)
